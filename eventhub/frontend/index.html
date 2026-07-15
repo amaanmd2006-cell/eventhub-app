@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EventHub — Event Management Portal</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="authScreen" class="screen">
+    <div class="card">
+      <h1>EventHub</h1>
+      <p class="subtitle">Event Management Portal</p>
+
+      <div class="tabs">
+        <button id="loginTab" class="tab active">Login</button>
+        <button id="registerTab" class="tab">Register</button>
+      </div>
+
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Email" value="demo@eventhub.com" required />
+        <input type="password" id="loginPassword" placeholder="Password" value="demo1234" required />
+        <button type="submit" class="btn-primary">Login</button>
+        <p class="hint">Demo account is pre-filled — just click Login.</p>
+      </form>
+
+      <form id="registerForm" class="hidden">
+        <input type="text" id="registerName" placeholder="Full name" required />
+        <input type="email" id="registerEmail" placeholder="Email" required />
+        <input type="password" id="registerPassword" placeholder="Password" required />
+        <button type="submit" class="btn-primary">Create account</button>
+      </form>
+
+      <p id="authError" class="error hidden"></p>
+    </div>
+  </div>
+
+  <div id="appScreen" class="screen hidden">
+    <header>
+      <h1>EventHub</h1>
+      <nav>
+        <button class="nav-btn active" data-view="browse">Browse Events</button>
+        <button class="nav-btn" data-view="myEvents">My Events</button>
+        <button class="nav-btn" data-view="myRegistrations">My Registrations</button>
+        <button class="nav-btn" data-view="create">+ Create Event</button>
+      </nav>
+      <div>
+        <span id="userName"></span>
+        <button id="logoutBtn" class="btn-secondary">Logout</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Browse all events -->
+      <section id="browseView" class="view">
+        <h2>Upcoming Events</h2>
+        <div id="eventList" class="event-list"></div>
+      </section>
+
+      <!-- Events I organize -->
+      <section id="myEventsView" class="view hidden">
+        <h2>Events You're Organizing</h2>
+        <div id="myEventList" class="event-list"></div>
+      </section>
+
+      <!-- Events I registered for -->
+      <section id="myRegistrationsView" class="view hidden">
+        <h2>Your Registered Events</h2>
+        <div id="myRegList" class="event-list"></div>
+      </section>
+
+      <!-- Create event form -->
+      <section id="createView" class="view hidden">
+        <h2>Create New Event</h2>
+        <form id="eventForm" class="event-form">
+          <input type="text" id="eventTitle" placeholder="Event title" required />
+          <textarea id="eventDesc" placeholder="Description" rows="3"></textarea>
+          <div class="form-row">
+            <input type="date" id="eventDate" required />
+            <input type="time" id="eventTime" />
+          </div>
+          <div class="form-row">
+            <input type="text" id="eventLocation" placeholder="Location" />
+            <select id="eventCategory">
+              <option value="General">General</option>
+              <option value="Technology">Technology</option>
+              <option value="Cultural">Cultural</option>
+              <option value="Sports">Sports</option>
+              <option value="Workshop">Workshop</option>
+            </select>
+          </div>
+          <input type="number" id="eventCapacity" placeholder="Capacity (e.g. 100)" min="1" />
+          <button type="submit" class="btn-primary">Create Event</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

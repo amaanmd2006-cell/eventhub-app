@@ -1,0 +1,44 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Demo User",
+      "email": "demo@eventhub.com",
+      "password": "PLACEHOLDER"
+    }
+  ],
+  "events": [
+    {
+      "id": "e1",
+      "title": "Tech Fest 2026",
+      "description": "Annual college technology festival with workshops and hackathons.",
+      "date": "2026-08-20",
+      "time": "10:00",
+      "location": "Main Auditorium",
+      "category": "Technology",
+      "capacity": 200,
+      "organizerId": "u1",
+      "createdAt": "2026-07-10T10:00:00.000Z"
+    },
+    {
+      "id": "e2",
+      "title": "Music Night",
+      "description": "Live band performances and open mic session.",
+      "date": "2026-08-25",
+      "time": "18:00",
+      "location": "Amphitheatre",
+      "category": "Cultural",
+      "capacity": 150,
+      "organizerId": "u1",
+      "createdAt": "2026-07-11T10:00:00.000Z"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "r1",
+      "eventId": "e1",
+      "userId": "u1",
+      "registeredAt": "2026-07-12T09:00:00.000Z"
+    }
+  ]
+}
